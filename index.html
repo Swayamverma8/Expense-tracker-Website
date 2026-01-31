@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Group Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Group Expense Tracker</h1>
+
+    <!-- Expense Form -->
+    <form id="expense-form">
+        <input type="text" id="expense-name" placeholder="Expense name" required>
+        <input type="number" id="expense-amount" placeholder="Amount (₹)" required>
+
+        <select id="expense-friend" required>
+            <option value="" disabled selected>Who paid?</option>
+        </select>
+
+        <select id="expense-category" required>
+            <option value="" disabled selected>Category</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <!-- Expense List -->
+    <ul id="expense-list"></ul>
+
+    <!-- Totals -->
+    <div class="totals">
+        <h3>Total: ₹<span id="total-amount">0</span></h3>
+        <div id="per-person-totals"></div>
+        <div id="balances"></div>
+    </div>
+
+    <!-- Settings -->
+    <div class="settings">
+        <h3>Rename Users</h3>
+        <div class="rename-box">
+            <input type="text" placeholder="User 1" id="rename-0">
+            <input type="text" placeholder="User 2" id="rename-1">
+            <input type="text" placeholder="User 3" id="rename-2">
+            <input type="text" placeholder="User 4" id="rename-3">
+            <button onclick="saveUserNames()">Save Names</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
